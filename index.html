@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Badminton Queue</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="authView" class="auth-layout">
+        <div class="auth-hero">
+          <p class="eyebrow">Badminton Queue</p>
+          <h1>Know your court, game number, and match history.</h1>
+          <p class="hero-copy">
+            Players can join the queue, watch courts update, and track wins, losses,
+            games played, and win rate from one shared match board.
+          </p>
+        </div>
+
+        <form id="authForm" class="auth-panel">
+          <div>
+            <p class="eyebrow">Sign in</p>
+            <h2>Enter the session</h2>
+          </div>
+
+          <label>
+            Username
+            <input id="usernameInput" name="username" autocomplete="username" pattern="[A-Za-z0-9_ -]{3,32}" placeholder="juan_delacruz" required />
+          </label>
+
+          <label>
+            Password
+            <input id="passwordInput" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="Minimum 6 characters" />
+          </label>
+
+          <label>
+            Skill level
+            <select id="skillInput" name="skill">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </label>
+
+          <button class="primary-button" type="submit">Create account / Login</button>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="dashboard hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Live session</p>
+            <h1>Badminton Queue</h1>
+            <p id="connectionStatus" class="connection-status">Local demo mode</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="joinQueueButton" class="primary-button" type="button">Join Queue</button>
+            <button id="leaveQueueButton" class="secondary-button" type="button">Leave Queue</button>
+            <button id="logoutButton" class="secondary-button" type="button">Log out</button>
+          </div>
+        </header>
+
+        <section class="status-band">
+          <article>
+            <span>My status</span>
+            <strong id="myStatus">Not queued</strong>
+          </article>
+          <article>
+            <span>Assigned game</span>
+            <strong id="myGameNumber">-</strong>
+          </article>
+          <article>
+            <span>Games before me</span>
+            <strong id="gamesBeforeMe">-</strong>
+          </article>
+          <article>
+            <span>Estimated wait</span>
+            <strong id="estimatedWait">-</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="main-column">
+            <section class="section-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Courts</p>
+                  <h2>Now playing</h2>
+                </div>
+                <button id="generateMatchesButton" class="secondary-button" type="button">Generate Next Games</button>
+              </div>
+              <div id="courtGrid" class="court-grid"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Upcoming</p>
+                  <h2>Game queue</h2>
+                </div>
+              </div>
+              <div id="upcomingGames" class="match-list"></div>
+            </section>
+          </div>
+
+          <aside class="side-column">
+            <section class="section-block">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Players</p>
+                  <h2>Waiting list</h2>
+                </div>
+              </div>
+              <div id="waitingList" class="player-list"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Statistics</p>
+                  <h2 id="statsTitle">My games</h2>
+                </div>
+              </div>
+              <div class="stats-grid">
+                <article><span>Played</span><strong id="gamesPlayed">0</strong></article>
+                <article><span>Wins</span><strong id="wins">0</strong></article>
+                <article><span>Losses</span><strong id="losses">0</strong></article>
+                <article><span>Win rate</span><strong id="winRate">0%</strong></article>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Admin</p>
+                  <h2>Record result</h2>
+                </div>
+              </div>
+              <div id="adminPanel" class="admin-panel"></div>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./supabase-service.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
